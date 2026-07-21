@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If this review is useful to your work, please cite the manuscript and its original sources."
+title: "Micro- and Nanoscale Additive Manufacturing: Principles, Emerging Applications, Industrial Prospects, and Investment Perspectives"
+authors:
+  - family-names: Wang
+    given-names: Yunbo
+version: 1.0.0
+date-released: "2026-07-21"
+repository-code: "https://github.com/quantumdotsss/micro-nano-additive-manufacturing-review"
+url: "https://github.com/quantumdotsss/micro-nano-additive-manufacturing-review/blob/main/micro_nano_additive_manufacturing_review_en.pdf"
+abstract: >-
+  A narrative review and technology perspective connecting the physical
+  principles of micro- and nanoscale additive manufacturing with functional
+  applications, industrial readiness, AI-enabled design, commercialization,
+  and deep-tech diligence.
+keywords:
+  - additive manufacturing
+  - microfabrication
+  - nanofabrication
+  - photopolymerization
+  - two-photon polymerization
+  - printed electronics
+  - metal additive manufacturing
+  - generative design
+  - deep tech
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Wang
+      given-names: Yunbo
+  title: "Micro- and Nanoscale Additive Manufacturing: Principles, Emerging Applications, Industrial Prospects, and Investment Perspectives"
+  year: 2026

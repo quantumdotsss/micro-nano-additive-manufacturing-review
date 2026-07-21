@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Noto Sans}{\setsansfont{Noto Sans}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}}{\setmonofont{TeX Gyre Cursor}}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,matrix,positioning}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{cite}
+\definecolor{portfoliofigurebg}{HTML}{F5F7FA}
+\newcommand{\PublicFigureOmitted}{%
+  \fcolorbox{black!20}{portfoliofigurebg}{%
+    \parbox[c][2.8cm][c]{0.88\linewidth}{%
+      \centering
+      \textbf{Third-party figure omitted from the public portfolio edition.}\\[0.4em]
+      See the cited source in the caption for the original figure.
+    }%
+  }%
+}
+% Minimal unit helpers keep this public edition buildable with a compact
+% TeX Live installation while preserving the manuscript's unit notation.
+\newcommand{\micro}{\ensuremath{\mu}}
+\newcommand{\nano}{\ensuremath{\mathrm{n}}}
+\newcommand{\meter}{\ensuremath{\mathrm{m}}}
+\newcommand{\degreeCelsius}{\ensuremath{{}^{\circ}\mathrm{C}}}
+\newcommand{\SI}[2]{\ensuremath{#1\,#2}}
+\newcommand{\SIrange}[3]{\ensuremath{#1\text{--}#2\,#3}}
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  pdftitle={Micro- and Nanoscale Additive Manufacturing: Principles, Emerging Applications, Industrial Prospects, and Investment Perspectives},
+  pdfauthor={Yunbo Wang},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Micro- and Nanoscale Additive Manufacturing}
+\fancyhead[R]{Y. Wang}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Micro- and Nanoscale Additive Manufacturing:}\\
+Principles, Emerging Applications, Industrial Prospects, and Investment Perspectives}
+% Replace the following line with the journal-specific affiliation block before submission.
+\author{Yunbo Wang}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Micro- and nanoscale additive manufacturing extends three-dimensional (3D) printing from conventional polymer prototyping toward precision fabrication of functional structures, devices, and materials. This review surveys the physical principles, representative processes, emerging applications, industrial landscape, and investment implications of this rapidly developing field. Particular attention is given to photopolymerization-based manufacturing, including laser direct writing, projection micro-stereolithography, continuous liquid interface production, and two-photon polymerization. Recent interdisciplinary applications in soft robotics, microelectromechanical systems, superhydrophobic surfaces, tissue engineering, hydrogel electronics, semiconductor quantum dots, ceramics, and printed optoelectronics are discussed. Metal additive manufacturing is then examined with emphasis on process mechanisms, aerospace and automotive applications, post-processing, and equipment opportunities. The review further considers the convergence of additive manufacturing with artificial intelligence, generative design, and topology optimization. Finally, the technological and commercial outlook is assessed from the perspective of manufacturing policy, supply-chain localization, market formation, and venture investment. The analysis indicates that the most defensible opportunities are likely to arise from combinations of proprietary process technology, application-specific materials, precision equipment, and domain expertise, while publication-quality evidence alone is insufficient to establish industrial viability.
+\end{abstract}
+
+\noindent\textbf{Keywords:} additive manufacturing; microfabrication; nanofabrication; photopolymerization; two-photon polymerization; metal 3D printing; printed electronics; generative design; industrial strategy
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction and Scope}
+
+Additive manufacturing (AM), commonly referred to as 3D printing, encompasses a broad family of processes that can be classified by their governing physical principles and associated industrial implementations, as summarized in \cref{fig:overview-map}. Macroscale material-extrusion systems that process thermoplastics such as polylactic acid (PLA) and acrylonitrile butadiene styrene (ABS) are now comparatively mature and can satisfy many prototyping and general-purpose production requirements. Their achievable resolution, dimensional accuracy, and mechanical performance, however, remain inadequate for numerous specialized sectors, high-value applications, and precision-manufacturing tasks. These limitations have driven increasing research and industrial interest in micro- and nanoscale 3D printing \cite{Zhao2022Photopolymerization}.
+
+Microscale 3D printing was identified by \emph{MIT Technology Review} as one of the ten breakthrough technologies of 2014 \cite{mit_review}. In subsequent years, additive manufacturing has also received policy attention in both China and the United States \cite{remin,us}. In China, micro- and nanoscale AM may expand the technological scope of domestic manufacturing and fill capability gaps in high-value, application-specific production. In the United States, AM has been positioned as an important component of manufacturing revitalization and supply-chain resilience; the Biden administration characterized related initiatives as a ``solid step forward'' \cite{biden}. A recent roadmap assembled by major Chinese research groups provides a useful overview of the country's anticipated transition toward more intelligent, digitally integrated, and industrially scalable AM \cite{TIAN2022100014}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Latex,
+    process/.style={draw, rounded corners, align=center, text width=2.45cm, minimum height=1.7cm, inner sep=4pt},
+    group/.style={draw, dashed, rounded corners, inner sep=6pt},
+    every node/.style={font=\small}
+  ]
+    \node[draw, rounded corners, font=\bfseries, inner sep=6pt] (root) at (9.6,2.8) {Additive manufacturing / 3D printing};
+    \node[process] (p1) at (1.3,0) {Material extrusion\\Thermoplastic feedstock\\\textbf{FDM}};
+    \node[process] (p2) at (4.0,0) {Sheet lamination\\Laser cutting\\\textbf{LOM}};
+    \node[process] (p3) at (6.7,0) {Vat photopolymerization\\\textbf{SLA, DLP}};
+    \node[process] (p4) at (9.4,0) {Powder-bed fusion\\\textbf{SLS}};
+    \node[process] (p5) at (12.1,0) {Material jetting\\Aerosol Jet, DOD};
+    \node[process] (p6) at (14.8,0) {Binder jetting\\Selective binder deposition};
+    \node[process] (p7) at (17.5,0) {Metal fusion\\\textbf{DMLS, SLM, EBM}};
+    \foreach \p in {p1,p2,p3,p4,p5,p6,p7}{\draw[->] (root.south) -- (\p.north);}
+    \node[group, fit=(p1)(p2), label={[font=\small\bfseries]below:Mature and widely commercialized}] {};
+    \node[group, fit=(p3)(p4)(p5)(p6)(p7), label={[font=\small\bfseries]below:Precision and micro-/nanoscale AM}] {};
+  \end{tikzpicture}%
+  }
+  \caption{Overview of additive-manufacturing principles and representative technological pathways. The boundary between mature macroscale processes and precision AM is not absolute; several process families span multiple length scales.}
+  \label{fig:overview-map}
+\end{figure}
+
+The interaction between process architecture and feedstock chemistry is central to micro- and nanoscale AM. \Cref{tab:feedstocks} provides a concise classification of representative materials. The present review focuses on precision AM and does not examine in detail the comparatively mature processes of fused deposition modeling (FDM) or laminated object manufacturing (LOM). Each major process family is discussed in terms of its physical basis, recent scientific advances, unresolved challenges, industrial participants, and plausible commercialization pathways. This article is a narrative review and technology perspective rather than a systematic meta-analysis; the cited studies and company cases were selected to illustrate representative technical trajectories and commercialization models rather than to constitute an exhaustive census of the field.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Representative feedstocks used in additive manufacturing.}
+  \label{tab:feedstocks}
+  \small
+  \begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.0cm} X}
+    \toprule
+    Material class & Representative feedstocks & Characteristics and typical use \\
+    \midrule
+    Metals & Stainless steel, copper, nickel, titanium, and aluminum alloy powders & High-value structural and functional components; established use in aerospace and increasing adoption in automotive, energy, and tooling. \\
+    \addlinespace
+    Thermoplastics & PLA, ABS, engineering thermoplastics, and composite filaments & The most mature and widely accessible feedstocks; low equipment cost and rapid prototyping, but comparatively limited resolution and interlayer strength. \\
+    \addlinespace
+    Photopolymer resins & Acrylate, methacrylate, epoxy, and hybrid photosensitive formulations & High resolution and smooth surfaces; central to micro-/nanoscale photopolymerization and optical printing. \\
+    \addlinespace
+    Elastomers and hydrogels & Silicone-like elastomers, soft networks, and water-rich polymer gels & Compliant and deformable structures for soft robotics, biomedical devices, sensors, and tissue engineering. \\
+    \addlinespace
+    Ceramics and inorganic inks & Oxide/non-oxide ceramic suspensions, piezoelectric particles, quantum dots, and conductive inks & Functional, high-temperature, electronic, optical, and biomedical applications; often require debinding, sintering, or other post-processing. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Photopolymerization-Based 3D Printing}
+
+\subsection{Fundamental Principles}
+
+Photopolymerization-based 3D printing relies on light-induced polymerization. Photoinitiators are molecules that generate reactive species upon exposure to light \cite{GUVENDIREN2012413}. When a polymerizable formulation containing a photoinitiator is illuminated at an appropriate wavelength, crosslinking converts the liquid precursor into a solid network, as illustrated in \cref{fig:photopolymerization}(a). Depending on the photochemical system, polymerization may be initiated by one-photon or multiphoton absorption. In a simplified energy-level representation, multiphoton excitation requires the near-simultaneous absorption of multiple lower-energy photons to bridge the relevant excitation gap, as shown in \cref{fig:photopolymerization}(b).
+
+Resolution is a central performance metric. In conventional optical systems, the minimum resolvable feature size is constrained by diffraction and can be approximated using the Rayleigh criterion \cite{doi:10.1080/14786447908639684}:
+\begin{equation}
+  d = 0.61\frac{\lambda}{\mathrm{NA}},
+  \label{eq:rayleigh}
+\end{equation}
+where $\lambda$ is the illumination wavelength and $\mathrm{NA}$ is the numerical aperture of the imaging system. Practical resolution is also affected by resin kinetics, exposure dose, threshold behavior, optical aberrations, diffusion, and process control.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Principles of photopolymerization-based additive manufacturing. (a) A polymerizable precursor undergoes light-induced crosslinking and solidification; scanning or patterned exposure converts local curing into three-dimensional fabrication \cite{SUN20212117}. (b) Conceptual energy diagrams for one-photon and multiphoton excitation \cite{Zhao2022Photopolymerization}.}
+  \label{fig:photopolymerization}
+\end{figure}
+
+\subsection{Continuous Liquid Interface Production as a Pivotal Development}
+
+A major inflection point in photopolymerization-based 3D printing was the 2015 report of continuous liquid interface production (CLIP) in \emph{Science} \cite{doi:10.1126/science.aaa2397}. The work, led by Joseph DeSimone and colleagues, subsequently provided the technical foundation for Carbon's commercial platform. Its operating principle is summarized in \cref{fig:clip}.
+
+CLIP retains photopolymerization as its fundamental solidification mechanism but introduces an oxygen-permeable window beneath the liquid resin. Because oxygen inhibits free-radical polymerization, a persistent uncured layer, or ``dead zone,'' is formed between the window and the growing part. Polymerization therefore occurs above this controlled liquid interface rather than directly on the window. A projected optical pattern provides the exposure energy, while the build platform moves continuously upward. The localized volume in which the material is cured is commonly described as a voxel \cite{voxel}. Smaller voxels generally enable finer features, whereas a larger number of simultaneously generated voxels increases throughput.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Operating principle and representative results of continuous liquid interface production (CLIP) \cite{doi:10.1126/science.aaa2397}. (A) Oxygen inhibition creates a persistent liquid interface that enables continuous photopolymerization. (B) Representative printed structures, including a cellular cylindrical architecture. (C) Smooth features at the tens-of-micrometers scale. (D) Mechanical properties that are more nearly isotropic than those of conventionally layered extrusion-printed parts.}
+  \label{fig:clip}
+\end{figure}
+
+CLIP introduced three particularly important advances. First, continuous curing substantially increased printing speed and enabled larger parts. Second, it combined rapid fabrication with feature sizes at the sub-\SI{100}{\micro\meter} scale. Third, continuous growth reduced the pronounced interlayer interfaces characteristic of many layerwise processes. Parts produced by FDM, for example, often exhibit weak interlayer shear resistance and direction-dependent mechanical behavior. By contrast, CLIP can produce more nearly isotropic properties because the object grows continuously from the resin bath. More broadly, CLIP demonstrated how concepts from microelectromechanical systems (MEMS), such as gas-mediated reaction control, could be transferred into additive manufacturing. This cross-fertilization accelerated both research and commercialization in photopolymerization-based microfabrication.
+
+\subsection{Process Architectures and Recent Progress}
+
+Since the introduction of CLIP, photopolymerization-based 3D printing has advanced rapidly and several process classes have reached commercial maturity. Two architectures dominate current systems: laser-scanning, or direct-writing, platforms and projection-based exposure platforms. Projection systems are among the most mature commercial approaches, whereas volumetric printing remains less widely industrialized. The close correspondence between photopolymerization-based AM and semiconductor lithography has enabled decades of optical, materials, and control expertise from the semiconductor industry to be transferred into 3D fabrication. In broad terms, laser direct writing is analogous to serial electron-beam lithography, whereas projection exposure is analogous to mask-based optical lithography.
+
+\subsubsection{Laser Direct-Writing Systems}
+
+In laser direct writing, a focused beam is scanned relative to a build substrate, and the relative motion of the optical focus and stage defines the printed geometry. A representative architecture is shown in \cref{fig:laser-direct-writing}(a) \cite{Zhao2022Photopolymerization}. Light generated by the laser is spectrally conditioned and directed through an optical train before being focused through an objective into the photosensitive material. The substrate or build platform is immersed in the resin and may move along the $x$, $y$, and $z$ axes. Alternative beam-steering layouts can be used, but their common purpose is to deliver a well-controlled focal distribution to the polymerization region.
+
+Serial direct writing offers high spatial precision but is intrinsically limited in throughput because each feature must be traced. Two principal strategies have therefore been pursued. The first is parallelization through multiple incident beams or multiple foci, enabling several regions to be written simultaneously. Representative beam-splitting approaches are illustrated in \cref{fig:laser-direct-writing}(b). The second strategy is to increase scan speed through faster optics, stages, control electronics, and motion-planning algorithms. In practice, throughput improvements must be balanced against exposure dose, reaction kinetics, positioning accuracy, and thermal or mechanical disturbances.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Laser direct-writing systems. (a) Representative optical architecture, in which a conditioned laser beam is focused into a photosensitive resin while a movable platform controls the three-dimensional trajectory. (b) Parallelization strategies based on splitting one beam into multiple writing beams or foci to increase areal throughput \cite{Zhao2022Photopolymerization}.}
+  \label{fig:laser-direct-writing}
+\end{figure}
+
+\subsubsection{Projection-Based Exposure Systems}
+
+Projection-based systems expose an entire two-dimensional pattern at once, as shown in \cref{fig:projection-system}(a) \cite{Zhao2022Photopolymerization}. In a conventional implementation, a mask transmits light only through selected regions, thereby curing a prescribed cross-section of the resin. After each exposure, the build platform moves by one layer thickness along the $z$ axis, fresh liquid resin recoats the previously cured surface, and the next cross-section is exposed. Repetition of this sequence converts a set of two-dimensional layers into a three-dimensional object.
+
+The close similarity between projection micro-stereolithography and semiconductor photolithography has enabled substantial technology transfer. Modern systems frequently replace static masks with digital light-field engines that generate a programmable exposure pattern for every layer. Because no physical mask needs to be exchanged, each exposure can be tailored electronically and synchronized with platform motion and resin recoating.
+
+Three major light-field modulation technologies are illustrated in \cref{fig:projection-system}(b). First, addressable LED arrays or LCD-based masks can generate or modulate a spatially patterned optical field in a manner analogous to a display panel. Second, digital micromirror devices (DMDs) use individually tiltable micromirrors to redirect light and form a programmable pattern. Third, liquid-crystal spatial light modulators, often implemented as liquid crystal on silicon (LCoS), modulate the reflected optical field through electrically controlled liquid-crystal orientation. LCoS systems can provide flexible phase or amplitude control, although their refresh rates may be lower than those of DMD-based systems.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Projection-based photopolymerization. (a) A mask or digitally generated image defines the illuminated cross-section, allowing an entire layer to be cured in one exposure. (b) Representative digital light-field engines, including LED/LCD arrays, digital micromirror devices (DMDs), and liquid-crystal spatial light modulators (LC-SLMs) \cite{Zhao2022Photopolymerization}.}
+  \label{fig:projection-system}
+\end{figure}
+
+\subsubsection{Volumetric Printing}
+
+Volumetric photopolymerization seeks to solidify a three-dimensional object within a resin volume through the superposition of multiple optical projections or a dynamically shaped light field. Unlike conventional layerwise printing, volumetric approaches can reduce or eliminate recoating and interlayer motion. Relative to established layerwise systems, volumetric printing remains less mature at industrial scale, and challenges include optical attenuation, scattering, dose reconstruction, resin stability, geometric fidelity, and scale-up. A detailed treatment is beyond the scope of this review.
+
+\subsection{Scientific Frontiers}
+
+The Rayleigh criterion in \cref{eq:rayleigh} remains an important reference for both industrial and academic research. Major research objectives include fabricating smaller and smoother features, creating architectures with nontrivial mechanical or optical behavior, increasing throughput, and broadening the range of printable functional materials. Three recurring questions are therefore: how to improve resolution, how to increase printing speed and production scale, and how to optimize material performance or incorporate non-resin feedstocks. The integration of microfabrication with artificial intelligence is also emerging as a significant direction for process planning, design, control, and quality assurance.
+
+One direct route to improved resolution is to reduce the illumination wavelength. Early work in microfabrication and MEMS repeatedly adopted shorter-wavelength sources as they became available. In one-photon direct writing, Mueller, Thiel, and Wegener used a \SI{405}{\nano\meter} diode laser to fabricate nanowires with minimum linewidths of approximately \SI{78}{\nano\meter} and nanodots with diameters of approximately \SIrange{50}{70}{\nano\meter} \cite{405nm}, as illustrated in \cref{fig:single-photon-results}(a). Projection micro-stereolithography using a digital micromirror mask was also used to fabricate nanoscale dots and three-dimensional helical photonic-crystal structures \cite{Sun2005ProjectionMU}, as shown in \cref{fig:single-photon-results}(b). Such structures are frequently investigated in sensing, photonic crystals, metamaterials, and other systems whose behavior depends strongly on geometry at micro- or nanoscale dimensions.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative single-photon micro-/nanofabrication results. (a) Direct laser writing with a \SI{405}{\nano\meter} diode source, producing nanowires with a minimum linewidth of approximately \SI{78}{\nano\meter} and nanodots with diameters of approximately \SIrange{50}{70}{\nano\meter} \cite{405nm}. (b) Projection micro-stereolithography used to fabricate nanoscale dots and helical photonic-crystal structures \cite{Sun2005ProjectionMU}.}
+  \label{fig:single-photon-results}
+\end{figure}
+
+One-photon systems remain attractive because of their mature components, comparatively low cost, and high processing speed. Further improvements can be obtained through localized optimization of optics, stages, exposure strategies, and resin chemistry. Nevertheless, their resolution is ultimately constrained as the illumination wavelength approaches the ultraviolet regime. Moving from ultraviolet to extreme-ultraviolet sources dramatically increases system complexity and cost. Consequently, practical one-photon systems often improve effective resolution by combining short-wavelength exposure with high-demagnification projection, computational patterning, and threshold-sensitive materials.
+
+A representative example was reported by Kang, Han, and Jeon in 2020 \cite{Kang:20}. Their custom DMD-based photolithography platform used a \SI{405}{\nano\meter} LED source and a high-magnification objective to generate submicrometer patterns with feature sizes near \SI{180}{\nano\meter}. The optical layout and representative structures are shown in \cref{fig:dmd-submicrometer}. This work illustrates how digital projection, image reduction, and dose control can extend nominally microscale platforms into the submicrometer regime.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{DMD-based maskless digital photolithography for submicrometer pattern generation \cite{Kang:20}. (a,b) Optical architecture and pattern-projection strategy. (c) Representative printed result. (d--k) Additional structures demonstrating submicrometer-scale patterning.}
+  \label{fig:dmd-submicrometer}
+\end{figure}
+
+Two-photon polymerization (2PP), introduced conceptually in \cref{fig:photopolymerization}(b), is the principal laser-writing route to deeply submicrometer and nanoscale features. Polymerization occurs only where the local photon flux is sufficiently high for near-simultaneous two-photon absorption, confining the reaction to a small focal volume. Under carefully controlled conditions, suspended polymer nanowebs with widths below \SI{10}{\nano\meter} have been demonstrated \cite{Wang_2018}. Resolution can also be improved through photoinitiators with high initiation efficiency \cite{Xing2007ImprovingSR} and by operating near the polymerization threshold. Threshold-based exposure is particularly relevant to commercialization because it can enable high-resolution writing in widely available photoresists such as SU-8 \cite{Juodkazis_2005}.
+
+The principal drawback of 2PP is throughput. Femtosecond sources, high-numerical-aperture optics, precise scanning hardware, and strict dose control increase system cost and complexity. Reducing cost while preserving resolution and increasing productivity therefore remains a central research and commercialization objective.
+
+In 2020, Hahn and co-workers combined multifocus generation with two-photon writing to increase fabrication throughput \cite{ctx13836123060006533}. Their optical architecture, shown in \cref{fig:hahn-multifocus}(e), increased writing rates from the conventional order of approximately $10^{6}$ voxels~s$^{-1}$ toward $10^{7}$ voxels~s$^{-1}$ while retaining microscale feature fidelity. Three elements were particularly important. First, an acousto-optic modulator (AOM) enabled rapid beam switching. Second, a diffractive optical element (DOE) generated a controlled array of foci, for example a $3\times3$ array, while maintaining sufficient power at each focus. Third, additional prism optics supported beam routing and alignment of the focal array. This architecture illustrates the broader principle that parallelization can improve throughput without abandoning the spatial confinement of multiphoton polymerization.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Multifocus two-photon printing \cite{ctx13836123060006533}. (a,b) Representative fabricated structures. (c) Diffractive optical element (DOE) compared with a conventional ruler. (d) A $3\times3$ focal array generated by the DOE. (e) Modified optical path incorporating an acousto-optic modulator, DOE, and additional prism optics.}
+  \label{fig:hahn-multifocus}
+\end{figure}
+
+\subsection{Interdisciplinary Applications}
+
+As a manufacturing platform, micro- and nanoscale 3D printing increasingly functions as an enabling technology for adjacent disciplines. The areas summarized in \cref{fig:intersections} are especially representative: soft robotics, MEMS and sensing, engineered wetting surfaces, tissue engineering and hydrogels, photochemistry, semiconductor devices, ceramics, and printed electronics. In each case, additive manufacturing is valuable not merely because it reproduces conventional geometries, but because it enables architectures that would be difficult or impossible to fabricate by subtractive machining, molding, or planar lithography alone.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    >=Latex,
+    root/.style={draw, rounded corners, align=center, text width=6.2cm, minimum height=1.0cm, font=\bfseries},
+    branch/.style={draw, rounded corners, align=center, text width=4.3cm, minimum height=0.85cm, font=\bfseries},
+    leaf/.style={draw, rounded corners, align=center, text width=5.2cm, minimum height=0.72cm},
+    every node/.style={font=\small}
+  ]
+    \node[root] (root) at (0,0) {Photopolymerization-based micro-/nanoscale 3D printing};
+    \node[branch] (arch) at (-3.4,-1.6) {Complex architectures};
+    \node[branch] (mat) at (3.4,-1.6) {Functional materials};
+    \draw[->] (root.south) -- ++(0,-0.45) -| (arch.north);
+    \draw[->] (root.south) -- ++(0,-0.45) -| (mat.north);
+
+    \node[leaf] (soft) at (-3.4,-3.0) {Soft robotics};
+    \node[leaf] (mems) at (-3.4,-4.05) {MEMS and sensors};
+    \node[leaf] (wet) at (-3.4,-5.10) {Engineered superhydrophobic surfaces};
+    \draw (arch.south) -- ++(0,-0.35) -| (-6.35,-5.10);
+    \draw[->] (-6.35,-3.0) -- (soft.west);
+    \draw[->] (-6.35,-4.05) -- (mems.west);
+    \draw[->] (-6.35,-5.10) -- (wet.west);
+
+    \node[leaf] (tissue) at (3.4,-3.0) {Tissue engineering and hydrogels};
+    \node[leaf] (photo) at (3.4,-4.05) {Wavelength-selective photochemistry};
+    \node[leaf] (inorg) at (3.4,-5.10) {Inorganic semiconductors, ceramics, and electronics};
+    \node[leaf] (org) at (3.4,-6.35) {Organic semiconductors and flexible devices};
+    \draw (mat.south) -- ++(0,-0.35) -| (6.35,-6.35);
+    \draw[<-] (tissue.east) -- (6.35,-3.0);
+    \draw[<-] (photo.east) -- (6.35,-4.05);
+    \draw[<-] (inorg.east) -- (6.35,-5.10);
+    \draw[<-] (org.east) -- (6.35,-6.35);
+  \end{tikzpicture}
+  \caption{Representative interdisciplinary research areas enabled by micro- and nanoscale additive manufacturing.}
+  \label{fig:intersections}
+\end{figure}
+
+\subsubsection{Soft Robotics}
+
+Innovation in soft robotics differs substantially from that in conventional rigid-body robotics. Although control remains important, the defining advances often arise from mechanics, compliant architectures, and functional materials. Carefully designed geometries can generate nonlinear deformation, distributed actuation, and motions that are difficult to achieve with conventional joints and links. Because soft robots are commonly fabricated from polymers or elastomers, however, their internal channels, valves, and compliant mechanisms can be difficult to manufacture using traditional processes. Photopolymerization-based 3D printing directly addresses this limitation.
+
+A representative example is the fully 3D-printed fluidic soft robot reported by Hubbard and co-workers \cite{doi:10.1126/sciadv.abe5257}. The device uses integrated fluidic valves and elastic elements to control flow and generate motion. Earlier fabrication strategies often required individual subsystems to be manufactured separately and assembled afterward. By contrast, PolyJet printing enabled the actuators, fluidic circuitry, and body features to be produced in a unified print run. The operating concept and representative results are shown in \cref{fig:soft-robot}.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Fully 3D-printed, fluidically actuated soft robots \cite{doi:10.1126/sciadv.abe5257}. (a,b) Operating principle based on integrated valves and compliant structures. (c,d) Representative fabrication sequence. (e,f) Representative completed devices.}
+  \label{fig:soft-robot}
+\end{figure}
+
+\subsubsection{MEMS and Sensors}
+
+MEMS technologies are closely connected to semiconductor manufacturing and are widely used to produce sensors, actuators, and precision optical components. Sensor fabrication can involve high development costs and demanding process integration, especially when three-dimensional microstructures, internal channels, or application-specific form factors are required. Micro- and nanoscale AM can reduce iteration time, lower tooling costs, and enable geometries that are difficult to realize with conventional planar processing.
+
+The diffractive optical element used in the multifocus 2PP system discussed above is one example of a precision micro-optical component. More broadly, 3D printing has been applied to electrochemical and biological sensing platforms, with substantial design freedom in electrode geometry, flow paths, surface area, and packaging \cite{doi:10.1021/acs.analchem.1c05523}. The strongest opportunities are likely to arise where printing produces a functionally essential three-dimensional structure rather than merely replacing a low-cost conventional part.
+
+\subsubsection{Durable Superhydrophobic Surfaces}
+
+Superhydrophobic surfaces are important in specialized industrial applications involving anti-fouling, drag reduction, self-cleaning, corrosion protection, icing mitigation, and fluid management. A common strategy is to create hierarchical surface roughness at micro- and nanometer scales. The resulting texture can reduce the effective solid--liquid contact fraction and stabilize air pockets beneath a droplet, producing very high apparent contact angles.
+
+A persistent limitation is durability. Fine pillars and protrusions can be mechanically fragile, whereas industrial deployment requires stable performance, long service life, and low cost. Wang and co-workers reported a robust superhydrophobic architecture in \emph{Nature} in 2020 \cite{superhydrophobic}. In addition to nanoscale pillars, the surface incorporated larger protective microstructures that functioned as an ``armor'' around the fragile texture. The design and fabrication concept are shown in \cref{fig:superhydrophobic}. This work shifted emphasis from maximizing static contact angle alone toward mechanically protected, application-relevant wetting performance.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Design and fabrication of mechanically robust superhydrophobic surfaces \cite{superhydrophobic}. (a) Combination of nanoscale pillars with protective microscale walls. (b,c) Surface architecture and fabrication sequence. (d) Change in pillar height after mechanical compression, which reduces vulnerability to subsequent damage.}
+  \label{fig:superhydrophobic}
+\end{figure}
+
+\subsubsection{Tissue Engineering and Hydrogel Electronics}
+
+Tissue engineering has attracted sustained attention because of its potential in regenerative medicine, drug delivery, biological modeling, and implantable systems. Hydrogels are particularly important. They consist of crosslinked hydrophilic polymer networks that retain large quantities of water and can incorporate drugs, nutrients, cells, or other biological agents. This combination enables controlled release, cell culture, tissue scaffolding, and regenerative functions. Hydrogels have also been investigated for gas capture and separation \cite{D0TA10583J}, sensing \cite{Sun2021}, and soft robotic actuation \cite{10.3389/frobt.2021.673533}.
+
+One promising development is the 3D printing of soft hydrogel electronics reported by Hui and co-workers in \emph{Nature Electronics} \cite{Hui2022}. The process used a yield-stress hydrogel support matrix and a stretchable conductive silver--hydrogel ink. Shear generated by the moving nozzle temporarily fluidized the local support medium, allowing conductive traces and electronic components to be positioned accurately in three dimensions. After printing, the matrix and embedded circuitry were cured at approximately \SI{60}{\degreeCelsius} to form a soft, stretchable monolithic device. Representative chemistry, printing, and device structures are shown in \cref{fig:hydrogel-electronics}.
+
+This platform may be relevant to wearable sensors, biointerfaces, and compliant electronics. Important future directions include improving the mechanical durability of the hydrogel matrix, increasing printing resolution, reducing conductor resistance and Joule heating, enhancing encapsulation, and establishing long-term biocompatibility and environmental stability.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Three-dimensional printing of soft hydrogel electronics \cite{Hui2022}. (a) Formulation of the hydrogel support matrix and conductive ink. (b) Embedded printing, in which nozzle-induced shear temporarily fluidizes the support medium. (c) Microstructural view of the printed conductive pathway. (d,e) Representative geometries and mechanical deformation of the completed devices.}
+  \label{fig:hydrogel-electronics}
+\end{figure}
+
+\subsubsection{Photosensitive Materials and Dual-Wavelength Control}
+
+A major materials-science direction is the development of photosensitive formulations with wavelength-selective initiation and inhibition. Such chemistries can decouple the regions in which polymerization is activated from those in which it is suppressed, thereby sharpening feature boundaries and enabling more complex exposure strategies.
+
+Li and co-workers reported a dual-wavelength process in which blue light initiated polymerization and near-ultraviolet light inhibited it \cite{Li2020-mk}. Independent control of the two projected patterns enabled rapid fabrication of complex three-dimensional geometries, as illustrated in \cref{fig:dual-wavelength}. The broader significance is that process performance can be improved not only by changing the optical hardware, but also by engineering the reaction network so that the material itself performs a portion of the spatial filtering.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Dual-wavelength photopolymerization using independent initiation and inhibition fields \cite{Li2020-mk}. (a) Near-ultraviolet exposure suppresses polymerization, whereas blue exposure initiates curing. (b) Coordinated projection of the two wavelengths enables rapid, spatially controlled 3D fabrication.}
+  \label{fig:dual-wavelength}
+\end{figure}
+
+\subsubsection{Inorganic Semiconductors, Ceramics, and Electronic Devices}
+
+The additive manufacturing of inorganic semiconductors, ceramics, and electronic devices is likely to remain a major research frontier. Conventional photopolymerization is intrinsically centered on organic resins, whereas many electronic, optical, and high-temperature applications require inorganic functional materials. Progress therefore depends on integrating particle inks, reactive ligands, sintering, multimaterial deposition, and precision optical processing.
+
+A notable early example was the 2014 demonstration of 3D-printed quantum-dot light-emitting diodes by Kong and co-workers at Princeton University \cite{Kong2014}. The researchers developed a custom printer with multiple print heads, each capable of depositing a different material. Multimaterial capability was essential because quantum-dot devices require multiple semiconductor, conductor, dielectric, and encapsulation layers to establish appropriate energy levels and charge transport. A \SI{405}{\nano\meter} ultraviolet source was integrated to cure polymeric components, which served as structural supports and protective layers. The printer and fabrication sequence are summarized in \cref{fig:qled-origami}(a--c).
+
+Related work has combined planar device fabrication with laser patterning and origami-inspired transformation. Kim and co-workers used laser-defined crease patterns to transform a planar quantum-dot light-emitting device into a three-dimensional, foldable structure \cite{Kim2021}. Precise control of ablation depth was critical: the crease had to be sufficiently compliant to enable folding without damaging the active QLED layers. Such strategies may support wearable displays, conformal optoelectronics, and electronically active textiles. Representative results are shown in \cref{fig:qled-origami}(d,e).
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Additive and origami-inspired fabrication of quantum-dot light-emitting devices. (a--c) Multimaterial 3D printing of quantum-dot LEDs using a custom platform with multiple deposition heads and integrated optical curing \cite{Kong2014}. (d,e) Laser-patterned, foldable QLED structures produced through an origami-inspired 2D-to-3D transformation \cite{Kim2021}.}
+  \label{fig:qled-origami}
+\end{figure}
+
+A complementary advance was reported by Liu and co-workers at Tsinghua University \cite{doi:10.1126/science.abo5345}. Their laser direct-writing process used CdSe/ZnS quantum dots as the printing ink and did not rely on a conventional photopolymerizable matrix. Upon optical excitation, holes generated within the semiconductor nanocrystals were transferred to the surface, increasing chemical reactivity and enabling interparticle bonding through mercaptopropionic-acid ligands. The mechanism is illustrated in \cref{fig:quantum-dot-nanoprinting}(a,b). The process produced arbitrary three-dimensional quantum-dot architectures with a reported feature size of approximately \SI{77}{\nano\meter} and array densities exceeding 20,000 pixels per inch. Representative structures are shown in \cref{fig:quantum-dot-nanoprinting}(c--f). The work is significant because it offers a polymerization-independent route to high-purity inorganic nanostructures.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Three-dimensional nanoprinting of semiconductor quantum dots through photoexcitation-induced chemical bonding \cite{doi:10.1126/science.abo5345}. (a) Laser direct-writing concept. (b) Photoexcited holes increase surface reactivity and promote ligand-mediated bonding between quantum dots. (c--f) Representative printed structures; the labels in panels (e) and (f) denote \SI{20}{\micro\meter} scale bars.}
+  \label{fig:quantum-dot-nanoprinting}
+\end{figure}
+
+Ceramics constitute another important material class with demonstrated industrial relevance. Additively manufactured ceramics are attractive in aerospace, thermal management, energy, biomedical devices, and high-temperature systems because complex internal architectures can be produced without conventional tooling. Piezoelectric ceramics are especially valuable in sensors, actuators, and transducers, many of which command high prices in specialized markets. Ceramic 3D-printing processes and materials have been reviewed comprehensively elsewhere \cite{CHEN2019661}. Rapid continuous printing of architected piezoelectric sensors has also been demonstrated using functionalized nanoparticle resins \cite{doi:10.34133/2022/9790307}.
+
+Cui and co-workers reported architected piezoelectric robotic metamaterials that integrate active, conductive, and structural phases into designed three-dimensional lattices \cite{doi:10.1126/science.abn0090}. Additive manufacturing enabled the orientation and spatial arrangement of these phases to be prescribed, effectively engineering the electromechanical tensor response of the material. The resulting structures combined actuation, sensing, and feedback in compact microrobotic systems, as summarized in \cref{fig:piezoelectric-metamaterial}. This illustrates a distinctive advantage of AM: it can redesign the internal architecture of a material, rather than merely reproducing the external shape of a conventional component.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Design and printing of architected piezoelectric robotic metamaterials \cite{doi:10.1126/science.abn0090}. (A) Integration of piezoelectric-active, conductive, and structural phases. (B) Engineered strain modes and expanded effective piezoelectric response. (C--I) Design principles for the architected metamaterials. (J,K) A piezoelectric robotic architecture with amplified deformation.}
+  \label{fig:piezoelectric-metamaterial}
+\end{figure}
+
+Printed electronics have entered the early stages of commercialization. A 2022 review summarizes major process routes for 3D-printed electronic devices \cite{TAN2022100945}. Material jetting is particularly important because it can place conductive, dielectric, and functional inks with high spatial control. The principal industrial value proposition is reduced tooling, shorter development cycles, rapid design iteration, and application-specific customization. Nevertheless, widespread adoption will depend on further advances in printed semiconductor materials, interface quality, reliability, resolution, and process integration.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative process routes for three-dimensional printed electronics \cite{TAN2022100945}.}
+  \label{fig:printed-electronics-routes}
+\end{figure}
+
+\subsubsection{Organic Semiconductors}
+
+Organic light-emitting diode (OLED) products are now widely used, but manufacturing cost, yield, lifetime, and form-factor constraints remain important. Su and co-workers reported a multimodal process for fully 3D-printed flexible OLED displays in 2022 \cite{Su2022OLED}. Electrodes, interconnects, insulation, and encapsulation were extrusion-printed, whereas the active layers were spray-printed. The resulting \mbox{$8\times8$} display demonstrated the feasibility of fabricating complete flexible optoelectronic systems outside a conventional planar microfabrication sequence. As shown in \cref{fig:printed-oled}, however, the demonstrated feature scale remained comparatively large. Progress in printed semiconductor materials and higher-resolution multimaterial deposition will be essential for practical high-density displays.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Fully 3D-printed flexible OLED display \cite{Su2022OLED}. (A) Device architecture and cross-section. (B) Front and rear views of the printed matrix and its addressing scheme. (C) Representative illuminated patterns.}
+  \label{fig:printed-oled}
+\end{figure}
+
+\subsection{Industrial Outlook and Commercialization}
+
+The preceding sections reviewed the scientific principles and representative research. This section considers commercialization from an industry and investment perspective. Because several arguments concern policy, market formation, and strategic competition, they should be interpreted as forward-looking judgments rather than as results of a controlled empirical study.
+
+From the technology-commercialization perspective developed in this review, micro- and nanoscale AM is strategically important for China and merits sustained attention from long-horizon investors. Commercialization cycles may be long, particularly for precision equipment and materials, but the technology has the potential to diffuse into and partially replace established manufacturing routes in multiple high-value sectors.
+
+\subsubsection{Policy, Labor, and Supply-Chain Drivers}
+
+Several domestic structural factors support investment in advanced manufacturing. First, a development model based primarily on abundant low-cost labor is becoming less sustainable as demographic conditions and labor costs change; the migration of some lower-value manufacturing capacity to Southeast Asia illustrates this transition. Second, slower macroeconomic growth increases the importance of new productivity-enhancing industries. Third, advanced manufacturing can create technically demanding employment and strengthen industrial supply chains. Fourth, China remains dependent on foreign suppliers for selected semiconductor tools and materials, including leading-edge lithography equipment and some photoresists. Precision AM may not replace conventional semiconductor fabrication in the near term, but it can provide alternative process routes for selected sensors, packaging structures, microfluidic devices, and application-specific components.
+
+From this perspective, advanced manufacturing offers several potential benefits. It can support employment and industrial investment; improve productivity under conditions of a tighter labor supply; reduce dependence on manual assembly; and create opportunities for localized production of high-value components. In some applications, micro- and nanoscale AM could play a role analogous to that of electric vehicles in the automotive sector by enabling a different technological pathway rather than requiring direct replication of every incumbent process step. More broadly, high-end manufacturing can provide a long-duration destination for capital that might otherwise remain concentrated in real estate or other nonproductive assets.
+
+China also possesses several advantages. Its supply-chain density and engineering workforce can shorten the transition from prototype to production. Universities and national laboratories provide a substantial base of technical talent, and industry--university collaboration is comparatively active in several AM subfields. The size of the domestic market can support early deployment and learning curves. In addition, policy emphasis on technological self-reliance and domestic control of critical capabilities may create a favorable environment for companies that can localize precision equipment, optical subsystems, materials, and process software.
+
+International competition reinforces these drivers. South Korea has strong semiconductor capabilities, Japan has deep expertise in automotive and precision equipment manufacturing, and Taiwan has a globally important semiconductor foundry ecosystem. The United States has repeatedly emphasized reshoring and advanced manufacturing. Because U.S. labor costs are high, the most plausible reshoring opportunities are concentrated in automated, high-margin, knowledge-intensive manufacturing rather than in labor-intensive commodity production. Micro- and nanoscale AM is therefore relevant to both major U.S. political parties and to broader national competition in aerospace, defense, electronics, and supply-chain resilience. Policy momentum at the national level creates an environment in which venture capital can play a productive role, provided that investments are matched to realistic technical timelines.
+
+\subsubsection{Technology-Push and Demand Formation}
+
+New technologies often create demand that is difficult to measure through conventional market research before the enabling product exists. This is particularly true for scientific and engineering advances that are far removed from the experience of end users. Once performance improves and costs decline, new products can alter expectations and generate secondary demand throughout an ecosystem.
+
+Display technology provides an illustrative example. Early OLED products faced concerns about burn-in, cost, and manufacturing yield, but their contrast and color performance subsequently changed consumer expectations for televisions and monitors. Improvements in display quality coincided with expanding demand for higher-resolution content, including 4K and 8K video and premium streaming services. Mini-LED and emerging micro-LED technologies have continued this cycle of performance improvement and demand formation. Similarly, foldable or three-dimensionally transformed QLED structures \cite{Kim2021} could expand the design space for illuminated textiles and conformal displays. High-density quantum-dot printing \cite{doi:10.1126/science.abo5345} may also support compact near-eye displays, for which pixel density is a critical constraint. These examples suggest that the addressable market for microfabrication should not be estimated solely from present-day products; it should also account for applications that become possible only after manufacturing constraints are relaxed.
+
+\subsubsection{Market Structure and Representative Companies}
+
+Business-to-business applications are likely to offer a broader and more defensible opportunity set than consumer markets. Consumer 3D printers are increasingly affordable, and both thermoplastic extrusion and desktop resin systems have matured. The business model combines equipment sales, consumables, software, and user communities built around shared print files. However, consumer hardware is subject to intense price competition and increasingly concentrated market structures. From the user's perspective, reliability, ease of use, maintenance, and total cost often matter more than marginal improvements in nominal resolution. For common prototyping tasks, low-cost desktop systems can reproduce the basic geometry obtained from substantially more expensive equipment, whereas industrial systems differentiate themselves through repeatability, material quality, calibration, service, and process control.
+
+The principal desktop stereolithography architectures are summarized in \cref{fig:consumer-sla}. Laser stereolithography steers a focused beam across the resin surface. Digital light processing (DLP) projects an entire layer through a micromirror-based optical engine. Masked stereolithography (MSLA) uses an LCD panel as a dynamically addressable mask. The technologies differ in optical efficiency, pixel size, uniformity, cost, serviceability, and exposure area.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative consumer photopolymerization architectures. Laser-SLA steers a focused laser beam; DLP-SLA projects a layer through a digital micromirror engine; and MSLA uses an LCD panel as a programmable exposure mask.}
+  \label{fig:consumer-sla}
+\end{figure}
+
+Business-to-business markets are more heterogeneous. Some users require large build volumes; others prioritize micrometer-scale accuracy, biocompatibility, microfluidic channels, multimaterial integration, or application-specific qualification. Aerosol Jet printing, for example, can deposit a broad range of functional inks and has been applied to stacked dies, millimeter-wave electronics, flexible circuits, three-dimensional microstructures, biological devices, and medical components, as illustrated in \cref{fig:aerosol-jet-applications}. In these settings, AM can reduce development cost, accelerate iteration, and enable customized production.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative application domains for Aerosol Jet printing: (a) stacked dies, (b) millimeter-wave electronics, (c) flexible circuits, (d) three-dimensional microstructures, (e) biological systems, and (f) medical devices.}
+  \label{fig:aerosol-jet-applications}
+\end{figure}
+
+The precision requirements of microscale photopolymerization also create a secondary market for optical engines, motion systems, metrology, control electronics, nozzles, and other high-precision subsystems. Representative cases considered in this review include BMF Precision Tech, Exaddon, Yunshang Intelligent Manufacturing, and Optomec. Collectively, these cases illustrate several commercialization pathways: proprietary projection-based microfabrication systems, electrohydrodynamic metal deposition, distribution and integration of foreign precision equipment, and functional-ink deposition platforms. Their broader significance lies in the value of system integration across optics, mechanics, materials, controls, metrology, and application engineering.
+
+The presence of imported high-end systems suggests a straightforward localization opportunity: Chinese suppliers that reproduce or improve critical equipment at lower cost may be able to compete globally, particularly when supported by domestic supply chains. However, the more precise the instrument, the more demanding the founding team's knowledge base becomes. Successful commercialization requires the integration of optics, materials, mechanics, controls, metrology, software, reliability engineering, and application experience. Development cycles can therefore be long, but the resulting technical barriers may also be durable. The emergence of dedicated training programs and engineering roles likewise indicates that the sector is being treated as a strategic capability rather than as a short-lived consumer trend.
+
+\section{Metal Additive Manufacturing}
+
+\subsection{Overview and Industrial Significance}
+
+Metal AM has developed rapidly in China, with Xi'an Bright Laser Technologies (BLT) serving as a representative domestic equipment and service provider. Although many industrial metal systems operate at mesoscopic or macroscopic scales rather than at the nanoscale, they are included here because they share key precision-manufacturing, materials, and digital-design challenges with the broader AM ecosystem.
+
+Metal AM is among the most consequential additive-manufacturing technologies for the industrial economy because it can produce geometries that are impractical or uneconomic using casting, forging, and machining alone. Aerospace is a particularly important application. Complex flow channels, lightweight lattices, consolidated assemblies, and low-volume, high-value components can be fabricated directly from digital models. Chinese aerospace programs, including the C919 commercial aircraft, have incorporated additively manufactured metal components \cite{TIAN2022100014}. The United States has also developed a mature metal-AM sector and has extended the technology into launch vehicles and commercial space systems.
+
+Representative applications are shown in \cref{fig:metal-applications}. Panel (a) illustrates a propulsion component with densely interconnected internal channels. Such a geometry is difficult to machine because cutting tools cannot access enclosed passages, and conventional casting may require complex cores and extensive downstream processing. AM enables the part to be consolidated and locally optimized. Panel (b) shows large-scale metal deposition used by Relativity Space to fabricate a rocket propellant tank. Automated deposition and part consolidation can substantially shorten lead times relative to conventional multicomponent manufacturing routes. Panel (c) shows a lightweight piston developed through collaboration between Mahle and Porsche. Its internal geometry draws inspiration from biological load-bearing structures and combines reduced mass with cooling and lubrication pathways. Panel (d) shows a titanium brake caliper for a high-performance Bugatti vehicle, whose topology-optimized form resembles a biological skeleton.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative industrial applications of metal additive manufacturing. (a) A propulsion component with complex internal channels that are difficult to fabricate conventionally. (b) Large-scale deposition of a rocket propellant tank. (c) A lightweight, internally optimized automotive piston. (d) A topology-optimized titanium brake caliper.}
+  \label{fig:metal-applications}
+\end{figure}
+
+Automotive manufacturing provides additional examples. High-performance turbocharged engines operate under elevated temperature and pressure, imposing stringent lubrication, cooling, and mass requirements on pistons and other moving components. Additive manufacturing permits internal oil galleries and lightweight load paths to be integrated into a single part. These functions would be difficult to realize through conventional machining. The technology is especially powerful when coupled to generative design and topology optimization, as discussed in \cref{sec:ai-generative-design}.
+
+Common metal-AM feedstocks include aluminum, titanium, nickel, stainless steel, and copper alloys. The printable material portfolio is expected to expand as powder production, alloy design, binder chemistry, and thermal processing improve. Mechanical performance depends not only on nominal alloy composition but also on porosity, grain structure, residual stress, anisotropy, surface condition, and defects introduced during melting and solidification. Post-processing is therefore essential. Heat treatment, hot isostatic pressing, surface finishing, and machining can densify the microstructure, relieve residual stress, and improve dimensional accuracy. Thermal treatment may also produce shrinkage or distortion that must be incorporated into process compensation.
+
+It is overly simplistic to assign a universal hierarchy in which printed metals are always stronger than cast products but weaker than forged products. In practice, performance is process- and alloy-dependent. Properly optimized AM materials can match or exceed cast properties and, in selected conditions, approach wrought performance. Nevertheless, conventional forging retains advantages in many fatigue-critical and high-volume applications because deformation processing can produce highly controlled grain flow and low defect populations.
+
+\subsection{Process Mechanisms}
+
+Most metal-AM processes use concentrated energy to melt or sinter feedstock and build a part incrementally. The major architectures include powder-bed fusion, directed energy deposition (DED), binder jetting followed by sintering, and material extrusion of metal-filled feedstocks. Laser-based directed energy deposition is used here as a representative example, as illustrated in \cref{fig:metal-mechanism}(a). A stream of metal powder is delivered through a nozzle with inert shielding gas while a laser creates a melt pool on the substrate. Relative motion between the deposition head and workpiece defines the geometry.
+
+The engineering challenge is not simply to deliver powder and laser energy, but to stabilize the coupled dynamics of particles, gas flow, melt-pool temperature, wetting, solidification, and stage motion. High-speed imaging, as shown in \cref{fig:metal-mechanism}(b), reveals particle trajectories and melt-pool behavior that are invisible under conventional observation. Excessive particle velocity, unstable feeding, spatter, keyholing, or inappropriate laser power can create pores and lack-of-fusion defects, reducing mechanical strength. Reliable printing therefore requires closed-loop control of feed rate, beam power, scan speed, spot size, shielding conditions, and thermal history.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Principles of laser-based metal additive manufacturing. (a) Directed energy deposition, in which metal powder and inert gas are delivered to a laser-generated melt pool. (b) High-speed visualization of particle delivery and deposition dynamics.}
+  \label{fig:metal-mechanism}
+\end{figure}
+
+\subsection{Industrial Outlook}
+
+The development histories of companies such as BLT and Zhongrui Technology illustrate the importance of long-term technical accumulation and university--industry links. Their trajectories suggest that successful deep-technology ventures often emerge from decades of process knowledge rather than from a short product-development cycle.
+
+Substantial opportunities also exist downstream of printing. Metal AM parts frequently require support removal, heat treatment, polishing, dimensional inspection, and precision machining. Each step creates demand for specialized equipment. High-current, high-precision electrochemical or electrical-discharge finishing may become important for internal surfaces and hard-to-reach features. The deposition head itself is another high-value subsystem: it must tolerate heat, pressure, abrasive particles, reactive feedstocks, and tight flow tolerances.
+
+Sand-mold 3D printing is a related and promising direction. Instead of printing the final metal part, the process fabricates complex sand molds or cores for subsequent casting. Formula 1 and other high-performance industries have used printed sand cores for engine blocks and cylinder heads, where intricate cooling channels and short development cycles are valuable. Research priorities include sand morphology, binder systems, curing, gas evolution, dimensional stability, and compatibility with casting alloys.
+
+A remaining concern is that many foundational process innovations have historically originated in the United States or Europe, while Chinese companies have often distinguished themselves through rapid industrialization and cost reduction. Whether domestic suppliers can close the gap in the highest-precision systems requires direct technical benchmarking rather than inference from public marketing materials. Two strategic paths are apparent: dominate low- and mid-range equipment through cost and supply-chain advantages, while simultaneously investing in research partnerships that can produce differentiated high-end process technology.
+
+\section{AI-Enabled Generative Design and Topology Optimization}
+\label{sec:ai-generative-design}
+
+\subsection{Concept and Technical Basis}
+
+Artificial intelligence is advancing rapidly, and a growing collection of neural-network, optimization, and geometric-learning methods is being applied to engineering design. Generative design and topology optimization have already entered commercial software, with substantial participation from companies such as General Electric and Autodesk. The lightweight Porsche piston and Bugatti brake caliper discussed above illustrate the type of geometry that becomes valuable when optimization is coupled to AM.
+
+The basic engineering workflow begins with a design domain, loading conditions, constraints, and a material model. Finite-element analysis is used to estimate stress, strain, compliance, thermal response, vibration, or other performance metrics. Material in regions that carry little load can then be removed or redistributed, and the geometry is reanalyzed iteratively until it satisfies both performance and mass objectives. Contemporary topology-optimization methods are more sophisticated than simple sequential deletion: they may use density methods, level-set representations, evolutionary procedures, gradient-based optimization, or surrogate models. Nevertheless, the essential goal remains the same---to discover a structure that would be difficult for a human designer to derive directly.
+
+Biological structures offer a rich source of design priors because bone, shells, vascular networks, and plant architectures distribute material efficiently under multiple constraints. Machine learning can augment this process by learning mappings between boundary conditions, geometric representations, and performance. Generative adversarial networks, diffusion models, reinforcement learning, graph neural networks, implicit neural representations, and large language models may all contribute to future computer-aided design (CAD) workflows. Their practical value, however, will depend on geometric validity, manufacturability, traceability, engineering constraints, and verification rather than on visual novelty alone.
+
+A representative example is the toroidal propeller developed at MIT Lincoln Laboratory \cite{MITLLToroidal2023}. Its closed-loop blades reduce prominent acoustic components while maintaining thrust comparable to that of conventional multirotor propellers. Additive manufacturing is well suited to producing and iterating such nonstandard geometries. \Cref{fig:toroidal-propeller} compares representative toroidal designs with conventional rotor concepts. Related ring-shaped propulsors have also been explored in marine systems, where cavitation, tip vortices, and structural loading are central concerns.
+
+\begin{figure}[htbp]
+  \centering
+  \PublicFigureOmitted
+  \caption{Representative toroidal-propeller concepts. (a) Additively manufactured toroidal propeller. (b) A related ring-shaped marine propulsor concept. (c) Illustrative acoustic comparison between toroidal and conventional multirotor propellers. MIT Lincoln Laboratory reports that the closed-loop design reduces acoustically salient components while maintaining comparable thrust \cite{MITLLToroidal2023}.}
+  \label{fig:toroidal-propeller}
+\end{figure}
+
+\subsection{Industrial Outlook}
+
+The market for AI-native generative engineering design remains fragmented. Nevertheless, the opportunity is substantial in aerospace, automotive, energy, robotics, and defense, where weight, strength, thermal management, and part consolidation have high economic value. The convergence of AM and AI is likely to deepen as process data, simulation results, in situ monitoring, and field-performance records accumulate.
+
+Industrial data acquisition will be a decisive advantage. A cloud-based engineering platform could provide computational resources for simulation and design to customers while, subject to appropriate confidentiality and ownership agreements, learning from de-identified design trajectories and manufacturing outcomes. These data could support surrogate models, failure prediction, automated design-space exploration, and closed-loop process optimization. The analogy to large-scale reinforcement-learning data pipelines is useful, but engineering deployment requires stronger guarantees of physical consistency, security, and intellectual-property protection.
+
+Three-dimensional generative modeling and large language models are already active research areas. In a manufacturing context, natural-language interfaces may help engineers specify constraints, retrieve standards, generate parametric CAD operations, and document design rationale. The most valuable systems will not replace finite-element analysis or experimental validation; they will orchestrate them, reduce repetitive work, and make expert workflows more accessible. Software and hardware can therefore reinforce each other: cheaper and more capable printers increase demand for optimized designs, while better design software increases the value and utilization of AM equipment.
+
+\section{Conclusions and Investment Perspective}
+
+Micro- and nanoscale additive manufacturing should be understood as part of a broader technological competition in advanced manufacturing, analogous in strategic importance---though not identical in technical structure---to the current competition in artificial intelligence. The field has relevance to aerospace, defense, electronics, biomedical systems, sensors, and supply-chain resilience. Over an extended period, it is likely to replace selected conventional processes while creating entirely new product categories. For investors, the implication is not indiscriminate exposure to all 3D-printing businesses, but selective participation in the most technically defensible segments of the value chain.
+
+\subsection{Key Uncertainties}
+
+Several uncertainties require further field investigation.
+
+First, micro- and nanoscale AM is an area in which China's institutional capacity could be advantageous, but the division of roles among state-owned enterprises, private companies, universities, and local governments remains unclear. The electric-vehicle sector demonstrates that private firms can drive major industrial transitions, whereas other technology programs have been led predominantly by state-owned entities with mixed outcomes.
+
+Second, the durability of the current policy preference for domestically controlled technology companies is uncertain. Companies that depend heavily on temporary subsidies or procurement preferences may be vulnerable if policy priorities change.
+
+Third, the effectiveness of domestic capital markets in supporting long-horizon deep-technology companies remains an open question. Listing on the STAR Market may provide an exit path, but international listings can introduce additional regulatory and geopolitical complexity.
+
+Fourth, the commercial gap between rapid Chinese industrialization and leading U.S. or European process innovation must be measured directly. Marketing claims, published feature sizes, and academic papers are insufficient. Equipment should be benchmarked through repeatability, yield, uptime, calibrated accuracy, surface quality, material properties, software usability, service infrastructure, and total cost of ownership.
+
+Despite these uncertainties, the sector reveals substantial long-term potential in Chinese manufacturing. China retains important advantages in market size, supply-chain breadth, manufacturing density, and engineering execution.
+
+\subsection{High-Conviction Assessments}
+
+The field has meaningful barriers to entry. Laboratory-to-industry technology transfer is therefore a credible route, provided that the laboratory continues to supply process knowledge and future technical differentiation. For potential investments, scientific depth and industrial experience are both necessary. A founding team that possesses only publications may lack productization capability; a team with only commercial experience may be unable to solve the underlying process bottlenecks.
+
+Vertical opportunities include feedstocks, photoinitiators, optical engines, motion stages, deposition heads, metrology, control systems, precision machining, post-processing, and reliability software. The continued role of imported high-end platforms indicates unresolved localization opportunities. These investments may require long holding periods, but once a defensible process and supply chain are established, Chinese manufacturing advantages can enable aggressive global pricing and rapid scale-up.
+
+Horizontal opportunities arise when AM is combined with a specific application, such as sensors, microfluidic drug formulation, biofabrication, soft robotics, or printed electronics. In these companies, the investment thesis depends less on the printer itself and more on whether the end product solves a high-value problem and whether its performance is materially superior to that of incumbent technologies. Core technology, market access, regulatory knowledge, and customer relationships are all important. In emerging scientific markets, demand can be cultivated, but only when the product delivers a function that customers cannot obtain economically through existing processes.
+
+High-end manufacturing may also serve as a productive destination for long-duration capital and contribute to a more diversified economic structure. Micro- and nanoscale AM can support, rather than replace, the semiconductor industry by enabling sensors, packaging, photonics, microfluidics, and specialized devices.
+
+China already has metal-AM equipment suppliers such as BLT and Zhongrui Technology. The strategic emphasis should therefore shift toward process optimization, qualification, high-end market penetration, advanced materials, and adjacent equipment. Aerospace competition between China and the United States will continue to make aviation and space systems important application domains.
+
+Generative design is another attractive direction. Hardware companies face high research costs and long development cycles, but once equipment deployment expands, demand for industrial software, simulation, optimization, workflow management, and quality assurance will grow. These software companies can integrate deep learning, reinforcement learning, generative models, and 3D geometry processing. Early platforms therefore require a multi-year investment horizon, because further reductions in metal-AM cost should increase the economic value of automated design optimization.
+
+\subsection{Investment Framework}
+
+Micro- and nanoscale AM is not a single market but an industrial chain. Investment logic should therefore differ across feedstocks, equipment, precision subsystems, post-processing, and application companies. Vertical businesses require accumulated technical knowledge, process repeatability, and manufacturing discipline. Horizontal application businesses require a clear understanding of the target market and a demonstrable advantage over incumbent technology. Business-to-business markets are likely to offer higher margins and stronger barriers than commodity consumer hardware.
+
+AI-enabled generative design represents a near-term opportunity because it can reinforce the broader AM ecosystem. The domestic gap relative to the United States is meaningful but not necessarily unbridgeable, particularly in engineering software tied closely to locally deployed equipment and production data. The strongest companies will build an integrated feedback loop between design, simulation, printing, inspection, and field performance.
+
+A final principle is the need for practical diligence. Micro- and nanoscale AM can produce publications in journals such as \emph{Nature} and \emph{Science}, and academic achievement is an important signal of technical capability. It is not, however, proof of industrial feasibility. Investment decisions should incorporate engineering experience, manufacturing yield, customer requirements, regulatory constraints, unit economics, and detailed discussions with technical personnel. This is especially important in materials research, where impressive laboratory metrics may not survive scale-up, environmental exposure, or cost analysis. Papers that introduce genuinely new physical mechanisms deserve close attention as potential advances in enabling technologies; application-oriented papers should be evaluated primarily in relation to use case, market size, and competitive alternatives.
+
+Continued investment in the C919 and other aerospace programs may create opportunities for Chinese precision-manufacturing suppliers to enter international markets \cite{TIAN2022100014}. For micro- and nanoscale AM, the dual strategy remains clear: establish cost leadership in low- and mid-range products while investing persistently in high-end equipment, materials, and process innovation.
+
+\section*{Public Edition Note}
+
+This public portfolio edition omits third-party raster figures pending verification of reuse permissions. Figure captions and citations are retained so readers can consult the original publications. The article is a narrative review and technology perspective, not a systematic review, audited market study, or investment recommendation.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
